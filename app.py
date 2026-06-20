@@ -1,17 +1,17 @@
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from telegram_mini_app.database.db_manager import DBManager
-from telegram_mini_app.database.models import init_db
-from telegram_mini_app.search_logic import search_usernames
+from database.db_manager import DBManager
+from database.models import init_db
+from search_logic import search_usernames
 import uvicorn
 import os
 
 app = FastAPI()
 db_manager = DBManager()
 
-app.mount("/static", StaticFiles(directory="telegram_mini_app/static"), name="static")
-templates = Jinja2Templates(directory="telegram_mini_app/templates")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+templates = Jinja2Templates(directory="templates")
 
 @app.on_event("startup")
 async def startup():
