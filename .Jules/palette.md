@@ -1,0 +1,3 @@
+## 2025-06-22 - [ARIA Tab Pattern and Loading States]
+**Learning:** In a tab-based Telegram Mini App, screen readers need explicit ARIA roles (tablist, tab, tabpanel) and state updates (aria-selected) to communicate navigation. Additionally, providing immediate visual feedback like disabling buttons and showing "Searching..." during async operations prevents redundant actions and clarifies system status.
+**Action:** Always implement ARIA tab patterns for navigation and manage 'aria-selected' attributes in the tab-switching logic. Ensure all async triggers provide immediate disabled/loading states.
