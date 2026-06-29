@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+app.log
+database.db
+test-results/
+verification/
