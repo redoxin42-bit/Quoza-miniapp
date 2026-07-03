@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Username Searcher</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Status Tab -->
+        <div id="status" class="tab-content active" role="tabpanel" aria-labelledby="nav-status">
+            <div class="header">
+                <div class="user-info">
+                    <img id="user-photo" src="https://via.placeholder.com/50" alt="Avatar" class="avatar">
+                    <div class="user-text">
+                        <span id="user-name">Loading...</span>
+                        <span id="user-id" class="subtext">ID: 000000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <h3>Статус</h3>
+                <div class="status-grid">
+                    <div class="status-item"><span class="label">Статус</span><span class="value green">Работает</span></div>
+                    <div class="status-item"><span class="label">Ищет юзернеймы за</span><span class="value">0,6 сек</span></div>
+                    <div class="status-item"><span class="label">Всего пользователей</span><span id="total-users" class="value">0</span></div>
+                    <div class="status-item"><span class="label">Активные за сутки</span><span id="active-today" class="value">0</span></div>
+                    <div class="status-item"><span class="label">Пользователи онлайн</span><span id="online" class="value">0</span></div>
+                    <div class="status-item"><span class="label">Найдено юзернеймов всего</span><span id="total-found" class="value">0</span></div>
+                    <div class="status-item"><span class="label">Найдено за сутки</span><span id="found-today" class="value">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search" class="tab-content" role="tabpanel" aria-labelledby="nav-search">
+            <div class="glass-card">
+                <h3>Поиск юзернеймов</h3>
+                <div class="length-selector">
+                    <button onclick="setLength(5)" id="btn-5" class="active">5 букв</button>
+                    <button onclick="setLength(6)" id="btn-6">6 букв</button>
+                </div>
+                <button onclick="startSearch()" class="search-btn">Найти юзернейм</button>
+                <div id="terminal" class="terminal">
+                    <div class="terminal-header">Terminal Logs</div>
+                    <div id="logs" class="logs">
+                        [System] Waiting for command...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Tab -->
+        <div id="menu" class="tab-content" role="tabpanel" aria-labelledby="nav-menu">
+            <div class="glass-card premium-card">
+                <h3>Массовый поиск</h3>
+                <p>Доступно только с Premium</p>
+                <button onclick="buyPremium()" class="premium-btn">Купить Премиум</button>
+            </div>
+            <div class="glass-card">
+                <h3>Ваши последние поиски</h3>
+                <div id="last-searches" class="search-history">
+                    Нет данных
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile" class="tab-content" role="tabpanel" aria-labelledby="nav-profile">
+            <div class="profile-header">
+                <img id="profile-photo" src="https://via.placeholder.com/80" alt="Avatar" class="avatar-large">
+                <h2 id="profile-name">Name</h2>
+                <p id="profile-id" class="subtext">ID: 000000</p>
+            </div>
+            <div class="glass-card">
+                <div class="profile-info">
+                    <div class="info-row"><span>Премиум:</span> <span id="is-premium" class="value red">Нет</span></div>
+                    <div class="info-row"><span>Рефералы:</span> <span id="referrals" class="value">0</span></div>
+                    <div class="info-row"><span>Статистика поиска:</span> <span id="search-count" class="value">0</span></div>
+                </div>
+            </div>
+            <div class="glass-card referral-section">
+                <h3>Реферальная система</h3>
+                <p class="subtext">Приглашайте друзей и получайте бонусы!</p>
+                <div class="ref-link-box">
+                    <span id="ref-link">t.me/bot?start=ref</span>
+                    <button onclick="copyRef()">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Panel -->
+        <div class="nav-panel" role="tablist">
+            <button onclick="showTab('status')" id="nav-status" class="nav-item active" role="tab" aria-selected="true" aria-controls="status">Статус</button>
+            <button onclick="showTab('search')" id="nav-search" class="nav-item" role="tab" aria-selected="false" aria-controls="search">Поиск</button>
+            <button onclick="showTab('menu')" id="nav-menu" class="nav-item" role="tab" aria-selected="false" aria-controls="menu">Меню</button>
+            <button onclick="showTab('profile')" id="nav-profile" class="nav-item" role="tab" aria-selected="false" aria-controls="profile">Профиль</button>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
