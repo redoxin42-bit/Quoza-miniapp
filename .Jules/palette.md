@@ -1,0 +1,3 @@
+## 2025-05-14 - Tab Accessibility and Interaction Feedback in Telegram Mini App
+**Learning:** In a single-page application like a Telegram Mini App, users and screen readers need clear signals when switching tabs or performing async actions. Using ARIA roles (tablist, tab, tabpanel) and managing `aria-selected` ensures accessibility, while button loading states ('Поиск...') and immediate clipboard feedback ('Copied!') provide the necessary interaction polish.
+**Action:** Always implement ARIA tab patterns for navigation panels and use 'finally' blocks to reliably restore button states after async operations.
